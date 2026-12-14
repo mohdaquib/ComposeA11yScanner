@@ -101,7 +101,9 @@ class ClickableRoleRuleTest {
             createNode(isTouchTarget = true, role = A11yRole.Image, contentDescription = null)
         )!!
         assertEquals("clickable-role", issue.ruleId)
+        assertEquals("Clickable Image Label", issue.ruleName)
         assertEquals(A11ySeverity.Error, issue.severity)
+        assertEquals("Clickable image has no accessible name.", issue.message)
         assertEquals("WCAG 4.1.2 Name, Role, Value (Level A)", issue.wcagReference)
     }
 }

@@ -306,7 +306,7 @@ See [RULES.md](RULES.md) for complete behavior, fixes, WCAG references, and exam
 | [Focus Order](RULES.md#focus-order---focus-order) | Error | Focus traversal that conflicts with the expected visual reading order. |
 | [Text Scaling](RULES.md#text-scaling---text-scaling) | Warning | Text likely to clip or overflow when the user increases font size. |
 | [Image With Text Overlay](RULES.md#image-text-overlay---image-with-text-overlay) | Warning | Text overlapping an image, where dynamic content can create contrast risk. |
-| [Clickable Role](RULES.md#clickable-role---clickable-role) | Error | Clickable elements without an appropriate semantic role or label. |
+| [Clickable Image Label](RULES.md#clickable-role---clickable-image-label) | Error | Clickable images without an accessible name. |
 | [Text Contrast](RULES.md#text-contrast---text-contrast) | Warning | Confidently measured rendered text below the configured contrast ratio. |
 
 ## Text contrast and known limitations

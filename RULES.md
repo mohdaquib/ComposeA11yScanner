@@ -14,7 +14,7 @@ Implementation note: the current codebase exposes 8 built-in rules. This documen
 | `focus-order` | Focus Order | Error | Focusable nodes whose semantics traversal jumps upward compared with the previous focusable node's visual position. | Reorder composables so focus follows the visual reading order, or set explicit traversal order with semantics. | WCAG 2.4.3 Focus Order (Level A) |
 | `text-scaling` | Text Scaling | Warning | Text nodes that may overflow or clip inside their parent when simulated at a larger font scale. | Avoid fixed-height containers for text; use flexible height, wrapping, or scrolling so scaled text can reflow. | WCAG 1.4.4 Resize Text (Level AA) |
 | `image-text-overlay` | Image With Text Overlay | Warning | Text nodes that significantly overlap image nodes, creating a contrast risk across dynamic images. | Add a scrim or solid text background, or otherwise guarantee sufficient contrast for every image state. | WCAG 1.4.3 Contrast Minimum (Level AA) |
-| `clickable-role` | Clickable Role | Error | Clickable/touch target nodes that do not expose a semantic role, and clickable image roles without a content description. | Add the appropriate role, such as `Role.Button`, `Role.Checkbox`, or `Role.Image`; provide labels for clickable images. | WCAG 4.1.2 Name, Role, Value (Level A) |
+| `clickable-role` | Clickable Image Label | Error | Clickable nodes with `Role.Image` that do not expose a non-empty accessible name. | Provide a meaningful, localized `contentDescription`; use `onClickLabel` when the action needs an additional hint. | WCAG 4.1.2 Name, Role, Value (Level A) |
 | `text-contrast` | Text Contrast | Warning | Enabled semantic text whose confidently sampled rendered foreground/background ratio is below the configured minimum. | Choose foreground and background colors that meet the configured ratio in every theme and state. | WCAG 1.4.3 Contrast Minimum (Level AA) |
 
 ## `touch-target-overlap` - Touch Target Overlap
@@ -39,7 +39,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
     }
 }
 ```
-| `clickable-role` | Clickable Role | Error | Clickable nodes with role-specific semantic requirements, currently clickable images without a content description. | Provide a meaningful label for clickable images. A generic clickable does not require a role when no predefined Compose role accurately applies. | WCAG 4.1.2 Name, Role, Value (Level A) |
+| `clickable-role` | Clickable Image Label | Error | Clickable nodes with `Role.Image` that do not expose a non-empty accessible name. | Provide a meaningful, localized `contentDescription`; use `onClickLabel` when the action needs an additional hint. | WCAG 4.1.2 Name, Role, Value (Level A) |
 
 ## `missing-content-description` - Missing Content Description
 
@@ -193,29 +193,28 @@ Box {
 }
 ```
 
-## `clickable-role` - Clickable Role
+## `clickable-role` - Clickable Image Label
 
 **Severity:** Error
 
-**What it checks:** This rule reports clickable image nodes when their content description is empty. A generic clickable node is not reported merely because its role is null: Compose permits an unspecified role when none of its predefined roles accurately describes the element, such as a clickable list row.
+**What it checks:** This rule reports clickable nodes with `Role.Image` when they do not expose a non-empty accessible name. A generic clickable node is not reported merely because its role is null: Compose permits an unspecified role when none of its predefined roles accurately describes the element, such as a clickable list row.
 
-**How to fix:** Provide a meaningful, non-empty content description for a clickable image. For controls with a well-defined role, use the corresponding semantic API—for example, `selectable(role = Role.Tab, ...)` for a custom tab—but do not assign `Role.Button` to generic click targets solely to satisfy this rule.
+**How to fix:** Provide a meaningful, localized `contentDescription` for the clickable image. Use `onClickLabel` when the click action needs an additional hint.
 
 **WCAG reference:** WCAG 4.1.2 Name, Role, Value (Level A)
 
 **Code example:**
 
 ```kotlin
-Box(
-    modifier = Modifier
-        .semantics {
-            role = Role.Button
-            contentDescription = "Retry loading"
-        }
-        .clickable(onClick = onRetry),
-) {
-    Text("Retry")
-}
+Image(
+    painter = painterResource(R.drawable.profile_photo),
+    contentDescription = stringResource(R.string.profile_photo),
+    modifier = Modifier.clickable(
+        role = Role.Image,
+        onClickLabel = stringResource(R.string.open_profile),
+        onClick = onOpenProfile,
+    ),
+)
 ```
 
 ## `text-contrast` - Text Contrast
